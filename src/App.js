@@ -15,7 +15,7 @@ function App() {
   //  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   return (
-    <Router>
+    <Router basename="/dental-clinic-last-changes">
       <Routes>
         <Route
           path="/"

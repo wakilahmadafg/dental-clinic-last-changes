@@ -2,38 +2,27 @@
   "name": "dental-clinic",
   "version": "0.1.0",
   "private": true,
+  "homepage": "https://wakilahmadafg.github.io/dental-clinic-last-changes",
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^13.5.0",
-    "assert": "^2.1.0",
     "axios": "^1.11.0",
-    "buffer": "^6.0.3",
-    "cors": "^2.8.5",
-    "crypto-browserify": "^3.12.1",
-    "express": "^5.1.0",
-    "express-session": "^1.18.2",
-    "https-browserify": "^1.0.0",
-    "multer": "^2.0.2",
-    "mysql2": "^3.14.3",
-    "process": "^0.11.10",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-router-dom": "^7.6.3",
     "react-scripts": "^5.0.1",
     "scrollreveal": "^4.0.9",
-    "stream-browserify": "^3.0.0",
     "swiper": "^11.2.9",
-    "url": "^0.11.4",
-    "util": "^0.12.5",
-    "web-vitals": "^2.1.4",
-    "zlib-browserify": "^0.0.3"
+    "web-vitals": "^2.1.4"
   },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
@@ -54,5 +43,8 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
   }
 }

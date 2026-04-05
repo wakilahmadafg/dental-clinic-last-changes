@@ -24,39 +24,39 @@ export default function AdminPanel() {
     }
   };
   const loadReservations = () => {
-  axios.get(`${API}/api/reservations`)
+    axios.get(`${API}/api/reservations`)
       .then(res => setReservations(res.data));
   };
 
   const loadServices = () => {
-   axios.get(`${API}/api/services`)
+    axios.get(`${API}/api/services`)
       .then(res => setServices(res.data));
   };
 
- const updateStatus = (id, newStatus) => {
- axios.put(`${API}/api/reservations/${id}/status`, { status: newStatus })
-  .then(() => loadReservations());
-};
+  const updateStatus = (id, newStatus) => {
+    axios.put(`${API}/api/reservations/${id}/status`, { status: newStatus })
+      .then(() => loadReservations());
+  };
 
   const deleteService = (id) => {
-   axios.delete(`${API}/api/services/${id}`)
+    axios.delete(`${API}/api/services/${id}`)
       .then(() => loadServices());
   };
 
   const handleImageChange = (e, id) => {
     const formData = new FormData();
     formData.append('image', e.target.files[0]);
-   axios.put(`${API}/api/services/${id}/image`, formData)
+    axios.put(`${API}/api/services/${id}/image`, formData)
       .then(() => loadServices());
   };
-const updateTitle = (id, newTitle) => {
- axios.put(`${API}/api/services/${id}`, { title: newTitle })
-  .then(() => loadServices())
-  .catch(err => console.error("Error While Saving The Title:", err));
-};
+  const updateTitle = (id, newTitle) => {
+    axios.put(`${API}/api/services/${id}`, { title: newTitle })
+      .then(() => loadServices())
+      .catch(err => console.error("Error While Saving The Title:", err));
+  };
   const deleteReservation = (id) => {
     if (window.confirm("Are you sure you want to delete this reseve?")) {
-     axios.delete(`${API}/api/reservations/${id}`)
+      axios.delete(`${API}/api/reservations/${id}`)
         .then(() => loadReservations())
         .catch(err => console.error("Error while deleting the resrve:", err));
     }
@@ -100,17 +100,17 @@ const updateTitle = (id, newTitle) => {
         </tbody>
       </table>
 
-// زیر جدول سرویس‌ها اضافه کنید
       <h3 style={{ marginTop: '30px' }}>➕ Add New Service</h3>
       <form
         onSubmit={(e) => {
           e.preventDefault();
+
           const formData = new FormData(e.target);
-          axios
-axios.post(`${API}/api/services`, formData)
+
+          axios.post(`${API}/api/services`, formData)
             .then(() => {
               loadServices();
-              e.target.reset(); // فرم را ریست کن
+              e.target.reset();
             })
             .catch((err) => console.error('Error adding service:', err));
         }}
@@ -150,7 +150,7 @@ axios.post(`${API}/api/services`, formData)
                 />
               </td>
               <td>
-<img src={`${API}/${service.image_url}`} alt={service.title} />
+                <img src={`${API}/${service.image_url}`} alt={service.title} />
               </td>
               <td>
                 <input type="file" onChange={(e) => handleImageChange(e, service.id)} />
