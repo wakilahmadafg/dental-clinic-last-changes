@@ -6,12 +6,16 @@ const cors = require('cors');
 const bodyParser = require('body-parser');
 const session = require('express-session');
 const app = express();
-
+const fs = require('fs');
 // app.use(cors({
 //   origin: 'http://localhost:3001', // آدرس React
 //   credentials: true
 // }));
 
+const dir = 'public/uploads/services/';
+if (!fs.existsSync(dir)) {
+  fs.mkdirSync(dir, { recursive: true });
+}
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
     cb(null, 'public/uploads/services/');
@@ -24,17 +28,24 @@ const storage = multer.diskStorage({
 const upload = multer({ storage });
 
 
-app.use((req, res, next) => {
-  res.header('Access-Control-Allow-Origin', 'http://localhost:3000');
-  res.header('Access-Control-Allow-Credentials', 'true');
-  res.header('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
-  res.header('Access-Control-Allow-Headers', 'Content-Type');
-  if (req.method === 'OPTIONS') {
-    return res.sendStatus(200);
-  }
 
-  next();
-});
+  app.use(cors({
+    origin: [
+      "http://localhost:3000",
+      "http://localhost:5173",
+      "https://yourusername.github.io"
+    ],
+    credentials: true
+  }));
+  // res.header('Access-Control-Allow-Credentials', 'true');
+  // res.header('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
+  // res.header('Access-Control-Allow-Headers', 'Content-Type');
+  // if (req.method === 'OPTIONS') {
+  //   return res.sendStatus(200);
+  // }
+
+  // next();
+
 
 
 app.use(bodyParser.json());
@@ -46,8 +57,8 @@ const db = mysql.createConnection({
   database: 'hospital'
 });
 app.use(express.static('public'));
- 
-app.use('/uploads', express.static('public/assets'));
+
+app.use('/uploads', express.static('public/uploads'));
 
 app.use(session({
   secret: 'secret-key',

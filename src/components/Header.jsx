@@ -29,7 +29,7 @@ function Header() {
           <li><a href="#service">VIEWS</a></li>
           <li><a href="#menu">SERVICES</a></li>
           <li><a href="#contact" className='ac'>CONTACT</a></li>
-          <li><a href="#contact">CONTACT</a></li>
+       
         </ul>
       </nav>
 

@@ -6,12 +6,13 @@ import ScrollReveal from 'scrollreveal';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import axios from 'axios';
+const API = process.env.REACT_APP_API_URL;
 
 function Menu() {
   const [services, setServices] = useState([]);
 
   useEffect(() => {
-    axios.get('http://localhost:3006/api/services')
+axios.get(`${API}/api/services`)
       .then(res => setServices(res.data))
       .catch(() => console.error("خطا در بارگذاری خدمات"));
 
@@ -36,7 +37,7 @@ function Menu() {
           {services.map((service) => (
             <SwiperSlide key={service.id}>
               <div className="menu__card">
-                <img src={`http://localhost:3006/${service.image_url}`} alt={service.title} />
+              <img src={`${API}/${service.image_url}`} alt={service.title} />
                 <div className="menu__card__details">
                   <h4>{service.title}</h4>
                 </div>

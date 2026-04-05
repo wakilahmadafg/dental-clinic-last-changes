@@ -1,8 +1,13 @@
 import './VisitForm.css';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
+// const navigate = useNavigate();
 
+
+const API = process.env.REACT_APP_API_URL;
 export default function ReserveForm() {
+   const navigate = useNavigate();
   const [doctors, setDoctors] = useState([]);
   const [availableSlots, setAvailableSlots] = useState([]);
   const [form, setForm] = useState({
@@ -17,7 +22,7 @@ export default function ReserveForm() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    axios.get('http://localhost:3006/api/doctors')
+  axios.get(`${API}/api/doctors`)
       .then(res => setDoctors(res.data))
       .catch(() => setError('Error! While loading the doctors.'));
   }, []);
@@ -37,7 +42,7 @@ export default function ReserveForm() {
     const fetchBookedTimes = async () => {
       if (form.doctor_id && form.date) {
         try {
-          const res = await axios.get(`http://localhost:3006/api/booked-times?doctor_id=${form.doctor_id}&date=${form.date}`);
+          const res = await axios.get(`${API}/api/booked-times?doctor_id=${form.doctor_id}&date=${form.date}`);
           const allSlots = generateTimeSlots();
           const filtered = allSlots.filter(slot => !res.data.includes(slot));
           setAvailableSlots(filtered);
@@ -65,7 +70,7 @@ export default function ReserveForm() {
       return;
     }
 
-    axios.post('http://localhost:3006/api/reserve', {
+axios.post(`${API}/api/reserve`, {
       name: form.name,
       phone: form.phone,
       doctor_id: form.doctor_id,
@@ -78,7 +83,7 @@ export default function ReserveForm() {
         setForm({ name: '', phone: '', doctor_id: '', date: '', time_slot: '', problem: '' });
         setAvailableSlots([]);
         setTimeout(() => {
-          window.location.href = '/';
+         navigate('/');
         }, 1000);
       })
       .catch(err => {

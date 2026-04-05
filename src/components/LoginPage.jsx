@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import './LoginPage.css';
-
+const API = process.env.REACT_APP_API_URL;
 axios.defaults.withCredentials = true;
 
 export default function Login({ onLogin }) {
@@ -14,10 +14,7 @@ export default function Login({ onLogin }) {
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post('http://localhost:3006/api/login', {
-        username,
-        password
-      });
+      const res = await axios.post(`${API}/api/login`, { username, password })
       if (res.data.success) {
         onLogin(); // اعلام موفقیت به App
         navigate('/admin');

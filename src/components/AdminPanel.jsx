@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import './AdminPanel.css';
 import { useNavigate } from 'react-router-dom'; //
+const API = process.env.REACT_APP_API_URL;
+
 
 export default function AdminPanel() {
   const [reservations, setReservations] = useState([]);
@@ -15,46 +17,46 @@ export default function AdminPanel() {
 
   const handleLogout = async () => {
     try {
-      await axios.post('http://localhost:3006/api/logout');
+      await axios.post(`${API}/api/logout`);
       navigate('/'); // 👈 رفتن به صفحه لاگین
     } catch (error) {
       console.error('Logout failed:', error);
     }
   };
   const loadReservations = () => {
-    axios.get('http://localhost:3006/api/reservations')
+  axios.get(`${API}/api/reservations`)
       .then(res => setReservations(res.data));
   };
 
   const loadServices = () => {
-    axios.get('http://localhost:3006/api/services')
+   axios.get(`${API}/api/services`)
       .then(res => setServices(res.data));
   };
 
-  const updateStatus = (id, newStatus) => {
-    axios.put(`http://localhost:3006/api/reservations/${id}/status`, { status: newStatus })
-      .then(() => loadReservations());
-  };
+ const updateStatus = (id, newStatus) => {
+ axios.put(`${API}/api/reservations/${id}/status`, { status: newStatus })
+  .then(() => loadReservations());
+};
 
   const deleteService = (id) => {
-    axios.delete(`http://localhost:3006/api/services/${id}`)
+   axios.delete(`${API}/api/services/${id}`)
       .then(() => loadServices());
   };
 
   const handleImageChange = (e, id) => {
     const formData = new FormData();
     formData.append('image', e.target.files[0]);
-    axios.put(`http://localhost:3006/api/services/${id}/image`, formData)
+   axios.put(`${API}/api/services/${id}/image`, formData)
       .then(() => loadServices());
   };
-  const updateTitle = (id, newTitle) => {
-    axios.put(`http://localhost:3006/api/services/${id}`, { title: newTitle })
-      .then(() => loadServices())
-      .catch(err => console.error("Error While Saving The Title:", err));
-  };
+const updateTitle = (id, newTitle) => {
+ axios.put(`${API}/api/services/${id}`, { title: newTitle })
+  .then(() => loadServices())
+  .catch(err => console.error("Error While Saving The Title:", err));
+};
   const deleteReservation = (id) => {
     if (window.confirm("Are you sure you want to delete this reseve?")) {
-      axios.delete(`http://localhost:3006/api/reservations/${id}`)
+     axios.delete(`${API}/api/reservations/${id}`)
         .then(() => loadReservations())
         .catch(err => console.error("Error while deleting the resrve:", err));
     }
@@ -105,7 +107,7 @@ export default function AdminPanel() {
           e.preventDefault();
           const formData = new FormData(e.target);
           axios
-            .post('http://localhost:3006/api/services', formData)
+axios.post(`${API}/api/services`, formData)
             .then(() => {
               loadServices();
               e.target.reset(); // فرم را ریست کن
@@ -148,7 +150,7 @@ export default function AdminPanel() {
                 />
               </td>
               <td>
-                <img className='img1' src={`http://localhost:3006/${service.image_url}`} alt={service.title} width="100" />
+<img src={`${API}/${service.image_url}`} alt={service.title} />
               </td>
               <td>
                 <input type="file" onChange={(e) => handleImageChange(e, service.id)} />

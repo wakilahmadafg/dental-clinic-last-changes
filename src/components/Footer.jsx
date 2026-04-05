@@ -7,7 +7,7 @@ function Footer() {
       <div className="section__container footer__container">
         <div className="footer__col">
           <div className="footer__logo">
-            <a href="#" className="logo">
+            <a href="#" onClick={(e) => e.preventDefault()} className="logo">
               <img src="/assets/logo.png" alt="logo" />
               <span>Khalid Dental Clinic</span>
             </a>
@@ -32,26 +32,26 @@ function Footer() {
   <a href="mailto:shoaibsultanyar@gmail.com">
     <i className="ri-mail-fill"></i>
   </a>
-</li>            <li><a href="#"><i className="ri-whatsapp-fill"></i></a></li>
+</li>            <li><a href="#" onClick={(e) => e.preventDefault()}><i className="ri-whatsapp-fill"></i></a></li>
           </ul>
         </div>
         <div className="footer__col">
           <h4>You can find us on</h4>
           <ul className="footer__links">
             <li>
-  <a href="#">
+  <a href="#" onClick={(e) => e.preventDefault()}>
     <i className="ri-map-pin-fill" style={{ marginRight: '6px' }}></i>
     Afghanistan-Herat, 64 Metra Street.
   </a>
 </li>
 <li>
-  <a href="#">
+  <a href="#" onClick={(e) => e.preventDefault()}>
     <i className="ri-phone-fill" style={{ marginRight: '6px' }}></i>
     +93790317318 - +93765246292
   </a>
 </li>
 <li>
-  <a href="#">
+  <a href="#" onClick={(e) => e.preventDefault()}>
     <i className="ri-mail-fill" style={{ marginRight: '6px' }}></i>
     shaoibmosaver@gmail.com
   </a>
