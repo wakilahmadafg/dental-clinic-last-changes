@@ -1,0 +1,96 @@
+/* Centering the form on page */
+.form-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url("../../public/assets/back1.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  width: 100% !important;
+  /* direction: rtl; */
+  position: relative;
+
+}
+.form-wrapper::after {
+  content: " ";
+   width: 100%;
+   height: 100%;
+   top: 0;
+   left: 0;
+   position: absolute;
+   background: #40424159;
+}
+/* Main form container */
+.reserve-form {
+  z-index: 999;
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 400px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  /* New Top Border */
+  border-top: 6px solid #3498db;
+}
+
+/* Heading */
+.reserve-form h2 {
+  margin-bottom: 1.5rem;
+  text-align: center;
+  color: #2c3e50;
+  font-size: 1.5rem;
+}
+
+/* Input & select fields */
+.reserve-form input,
+.reserve-form select {
+  width: 100% !important;
+  padding: 0.75rem !important;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: border 0.2s ease-in-out;
+}
+
+.reserve-form input:focus,
+.reserve-form select:focus {
+  border-color: #3498db;
+  outline: none;
+}
+
+/* Button */
+.reserve-form button {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: #3498db;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.reserve-form button:hover {
+  background-color: #2980b9;
+}
+
+/* Messages */
+.success-message {
+  color: #27ae60;
+  text-align: center;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.error-message {
+  color: #e74c3c;
+  text-align: center;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
